@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nieve y Biodanza</title>
+<meta name="description" content="Nieve y Biodanza: un encuentro de Biodanza entre montañas nevadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F4F7FA; --surface:#FFFFFF; --ink:#1E2A38; --muted:#5E6B7A; --line:#DCE3EB;
+  --ice:#2F6A94; --ice-soft:#E3EEF6; --warm:#B5562E; --warm-soft:#F7E6DC;
+  --display:"Cormorant Garamond", Georgia, serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0F1620; --surface:#18222E; --ink:#E6EDF4; --muted:#9AA8B7; --line:#2A3746;
+  --ice:#8EC3E8; --ice-soft:#1C2E3E; --warm:#F0A07A; --warm-soft:#3A2820; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
+  padding-bottom:env(safe-area-inset-bottom,0)}
+a{color:inherit}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;min-height:88vh;min-height:88svh;display:grid;place-items:center;
+  text-align:center;padding:calc(48px + env(safe-area-inset-top,0)) 22px 64px;color:#fff;
+  background:
+    radial-gradient(120% 70% at 50% 110%, #F4F7FA 0 38%, transparent 39%),
+    radial-gradient(90% 60% at 15% 105%, #DDE8F1 0 40%, transparent 41%),
+    linear-gradient(180deg,#14263A 0%,#2B4C6E 55%,#7FA3C2 100%)}
+@media (prefers-color-scheme: dark){.hero{background:
+    radial-gradient(120% 70% at 50% 110%, #0F1620 0 38%, transparent 39%),
+    radial-gradient(90% 60% at 15% 105%, #1A2633 0 40%, transparent 41%),
+    linear-gradient(180deg,#070D15 0%,#16283C 55%,#3D5D7A 100%)}}
+.hero-in{position:relative;z-index:2;max-width:620px;display:grid;gap:14px;margin-top:-6vh}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;opacity:.85}
+h1{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(48px,13vw,92px);line-height:.95;margin:0}
+.lead{font-size:18px;margin:0 auto;max-width:30ch;opacity:.92}
+.btn{display:inline-block;justify-self:center;margin-top:10px;padding:14px 26px;border-radius:99px;
+  background:#fff;color:#14263A;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.btn.alt{background:var(--warm);color:#fff;box-shadow:none}
+
+/* Copos de nieve */
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;
+  left:var(--x);animation:fall var(--d) linear var(--w) infinite}
+@keyframes fall{to{transform:translate(var(--drift),105vh)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+/* Secciones */
+main{max-width:680px;margin:0 auto;padding:8px 20px 48px;display:grid;gap:44px}
+section{display:grid;gap:14px}
+h2{font-family:var(--display);font-style:italic;font-weight:600;font-size:36px;line-height:1.05;margin:0;color:var(--ice)}
+p{margin:0}
+.pairs{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:560px){.pairs{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:6px}
+.card h3{margin:0;font-size:17px}
+.card .ico{font-size:26px;line-height:1}
+.card p{color:var(--muted)}
+
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);display:grid;gap:18px}
+.timeline li{position:relative;padding-left:18px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--ice)}
+.timeline b{display:block;color:var(--ice);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+
+.info{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.info div{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-top:1px solid var(--line)}
+.info div:first-child{border-top:0}
+.info dt{color:var(--muted)} .info dd{margin:0;font-weight:600;text-align:right}
+.tbd{color:var(--warm);font-weight:600}
+
+.cta{background:var(--ice-soft);border-radius:20px;padding:28px 22px;text-align:center;display:grid;gap:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 36px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="snow" aria-hidden="true" id="snow"></div>
+  <div class="hero-in">
+    <span class="eyebrow">Encuentro de invierno</span>
+    <h1>Nieve y<br>Biodanza</h1>
+    <p class="lead">Danzar la vida entre montañas blancas, silencio y calor humano.</p>
+    <a class="btn" href="#contacto">Quiero participar</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>La propuesta</h2>
+    <p>Unos días para dejar que el invierno nos invite a la pausa. Vivencias de Biodanza en grupo, paseos por la nieve, comidas compartidas y tiempo para el encuentro con uno mismo y con los demás.</p>
+    <div class="pairs">
+      <div class="card"><span class="ico">❄️</span><h3>La nieve</h3><p>Caminar, respirar el aire frío y sentir el cuerpo despierto en el paisaje.</p></div>
+      <div class="card"><span class="ico">🔥</span><h3>El calor</h3><p>Vivencias en sala, música y abrazos que encienden la alegría de vivir.</p></div>
+      <div class="card"><span class="ico">🤝</span><h3>El grupo</h3><p>Un espacio de confianza para conectar sin prisa.</p></div>
+      <div class="card"><span class="ico">🌙</span><h3>El descanso</h3><p>Noches tranquilas, sopa caliente y tiempo libre para integrar.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Programa</h2>
+    <ol class="timeline">
+      <li><b>Día 1</b>Llegada, bienvenida y primera vivencia de Biodanza.</li>
+      <li><b>Día 2</b>Paseo por la nieve por la mañana, vivencia por la tarde, velada junto al fuego.</li>
+      <li><b>Día 3</b>Vivencia de cierre, comida compartida y despedida.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Información práctica</h2>
+    <dl class="info">
+      <div><dt>Fechas</dt><dd class="tbd">Por confirmar</dd></div>
+      <div><dt>Lugar</dt><dd class="tbd">Por confirmar</dd></div>
+      <div><dt>Facilitación</dt><dd class="tbd">Por confirmar</dd></div>
+      <div><dt>Precio</dt><dd class="tbd">Por confirmar</dd></div>
+      <div><dt>Qué traer</dt><dd>Ropa cómoda y ropa de abrigo</dd></div>
+    </dl>
+  </section>
+
+  <section class="cta" id="contacto">
+    <h2>¿Te apetece venir?</h2>
+    <p>Plazas limitadas. Escríbenos para reservar o pedir más información.</p>
+    <a class="btn alt" href="mailto:?subject=Nieve%20y%20Biodanza">Escribir un correo</a>
+  </section>
+</main>
+
+<footer>Nieve y Biodanza · 2026</footer>
+
+<script>
+(function(){
+  var s=document.getElementById('snow'); if(!s) return;
+  for(var i=0;i<40;i++){
+    var f=document.createElement('i'), sz=(2+Math.random()*4).toFixed(1);
+    f.style.cssText='--s:'+sz+'px;--x:'+(Math.random()*100).toFixed(1)+'%;--d:'+(7+Math.random()*9).toFixed(1)+'s;--w:-'+(Math.random()*12).toFixed(1)+'s;--drift:'+((Math.random()*60)-30).toFixed(0)+'px';
+    s.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>
