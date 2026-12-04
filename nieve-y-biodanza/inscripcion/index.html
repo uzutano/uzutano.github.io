@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inscripción – Nieve y Biodanza · Cerler, 18-21 de marzo de 2027</title><meta name="robots" content="noindex"></head><body>
+<!-- WORDPRESS: copiar desde aquí hasta FIN WORDPRESS en un bloque HTML personalizado.
+     Para enviar las respuestas a Google Sheets: publicar un Apps Script como "aplicación web"
+     y pegar su URL en NB_ENDPOINT (al final del archivo). Cada campo tiene un "name" fijo:
+     esos nombres serán las columnas de la hoja. Mientras NB_ENDPOINT esté vacío, el formulario
+     funciona en modo prueba y no envía nada. -->
+<style>
+#nbf{--tinta:#342e30;--verde:#40574c;--papel:#faf8f3;--arena:#e7dfd2;--soft:#eee9df;--error:#a3402e;font:16px/1.65 'Open Sans',Arial,sans-serif;color:var(--tinta);background:var(--papel);min-height:100vh}
+body{margin:0}#nbf *{box-sizing:border-box}
+#nbf .wrap{max-width:760px;margin:auto;padding:0 22px}
+#nbf header{background:var(--verde);color:#fff;padding:26px 0 46px}
+#nbf header a{color:#e5e6d5;font-size:.85rem;text-decoration:none}
+#nbf .eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:.68rem;font-weight:bold;color:#e5e6d5;margin:28px 0 8px}
+#nbf h1{font:400 clamp(2.4rem,8vw,3.8rem)/1 Georgia,serif;letter-spacing:-.05em;margin:0 0 14px;color:#fff}
+#nbf h1 em{color:#e5e6d5}
+#nbf header p{margin:0;max-width:520px;opacity:.92}
+#nbf form{padding:10px 0 60px}
+#nbf fieldset{border:0;margin:0;padding:34px 0 8px;border-bottom:1px solid var(--arena)}
+#nbf legend{font:400 1.7rem Georgia,serif;letter-spacing:-.03em;padding:0;margin-bottom:6px;color:var(--verde)}
+#nbf .num{display:inline-block;font:italic 1rem Georgia,serif;color:#718479;margin-right:8px}
+#nbf .q{margin:22px 0}
+#nbf label.t,#nbf .t{display:block;font-weight:600;margin-bottom:6px}
+#nbf .req{color:var(--error)}
+#nbf .help{display:block;font-size:.85rem;color:#6a625d;margin:-2px 0 8px;font-weight:400}
+#nbf input[type=text],#nbf input[type=email],#nbf input[type=tel],#nbf input[type=date],#nbf input[type=number],#nbf textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #c9c4bb;border-radius:3px;padding:12px 14px}
+#nbf textarea{min-height:110px;resize:vertical}
+#nbf input:focus,#nbf textarea:focus{outline:3px solid #b68b5366;border-color:var(--verde)}
+#nbf .opts{display:grid;gap:8px}
+#nbf .opt{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--arena);border-radius:3px;padding:12px 14px;cursor:pointer;font-weight:400}
+#nbf .opt:has(input:checked){border-color:var(--verde);background:#f1f4f0}
+#nbf .opt input{margin-top:5px;accent-color:var(--verde);width:18px;height:18px;flex:none}
+#nbf .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#nbf .row label{font-weight:400;font-size:.9rem}
+#nbf .inline{display:flex;gap:8px;flex-wrap:wrap}.inline .opt{flex:1;min-width:120px}
+#nbf .box{background:var(--soft);padding:18px 20px;border-radius:3px;margin:18px 0}
+#nbf .btn{display:inline-block;background:var(--verde);color:#fff;border:0;border-radius:2px;padding:17px 30px;font:600 .95rem 'Open Sans',Arial,sans-serif;letter-spacing:.03em;cursor:pointer;width:100%;margin-top:26px}
+#nbf .btn:hover{background:#344b42}#nbf .btn[disabled]{opacity:.6;cursor:wait}
+#nbf .err{color:var(--error);font-size:.88rem;margin-top:6px;display:none}
+#nbf .invalid .err{display:block}#nbf .invalid input[type=text],#nbf .invalid input[type=email],#nbf .invalid input[type=tel],#nbf .invalid input[type=date]{border-color:var(--error)}
+#nbf .msg{padding:22px;border-radius:3px;margin-top:22px;display:none}
+#nbf .msg.ok{display:block;background:#e3eee5;border:1px solid #9bb7a2}
+#nbf .msg.ko{display:block;background:#f7e6df;border:1px solid #d9a08c}
+#nbf .test{background:#fff6dd;border:1px dashed #c9a64b;padding:10px 14px;font-size:.85rem;margin-top:22px}
+#nbf [hidden]{display:none!important}
+#nbf a{color:var(--verde)}
+@media(max-width:560px){#nbf .row{grid-template-columns:1fr}}
+</style>
+<main id="nbf">
+<header><div class="wrap"><a href="../">← Volver a Nieve y Biodanza</a><p class="eyebrow">Formulario de inscripción</p><h1>Nieve y<br><em>Biodanza.</em></h1><p>Cerler · 18–21 de marzo de 2027. Rellena este formulario para reservar tu plaza. Los campos con <span class="req">*</span> son obligatorios.</p></div></header>
+<div class="wrap">
+<p class="test" id="nbf-test">Versión de prueba: por ahora las respuestas no se envían a ningún sitio.</p>
+<form id="nbf-form" novalidate>
+
+<fieldset><legend>Datos personales</legend>
+<div class="q"><label class="t" for="f-nombre"><span class="num">1</span>Nombre y apellidos <span class="req">*</span></label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required><p class="err">Escribe tu nombre y apellidos.</p></div>
+<div class="q"><label class="t" for="f-email"><span class="num">2</span>Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="err">Escribe un email válido.</p></div>
+<div class="q"><label class="t" for="f-tel"><span class="num">3</span>Teléfono / WhatsApp <span class="req">*</span></label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required><p class="err">Escribe un teléfono de contacto.</p></div>
+<div class="q"><label class="t" for="f-nac"><span class="num">4</span>Fecha de nacimiento <span class="req">*</span></label><input id="f-nac" name="fecha_nacimiento" type="date" autocomplete="bday" required><p class="err">Indica tu fecha de nacimiento.</p></div>
+<div class="q"><label class="t" for="f-dni"><span class="num">5</span>DNI / NIE <span class="req">*</span><span class="help">Necesario para la reserva del hotel y el forfait.</span></label><input id="f-dni" name="dni_nie" type="text" autocapitalize="characters" required><p class="err">Escribe tu DNI o NIE.</p></div>
+</fieldset>
+
+<fieldset><legend>Alojamiento</legend>
+<div class="q" data-group="habitacion"><span class="t"><span class="num">6</span>Tipo de habitación <span class="req">*</span></span><div class="opts">
+<label class="opt"><input type="radio" name="habitacion" value="Doble (700 €)" required>Doble — 700 € por persona</label>
+<label class="opt"><input type="radio" name="habitacion" value="Individual (+270 €)">Individual — suplemento de 270 €</label>
+<label class="opt"><input type="radio" name="habitacion" value="Cuádruple (por confirmar)">Cuádruple, 2 camas + 2 literas — precio por confirmar</label>
+</div><p class="err">Elige un tipo de habitación.</p></div>
+<div class="q"><label class="t" for="f-comparte"><span class="num">7</span>¿Con quién te gustaría compartir habitación?</label><input id="f-comparte" name="compartir_con" type="text"></div>
+</fieldset>
+
+<fieldset><legend>Esquí y actividades</legend>
+<div class="q" data-group="esquia"><span class="t"><span class="num">8</span>¿Vas a esquiar? <span class="req">*</span></span><div class="opts">
+<label class="opt"><input type="radio" name="esquia" value="Sí" required>Sí</label>
+<label class="opt"><input type="radio" name="esquia" value="No">No</label>
+<label class="opt"><input type="radio" name="esquia" value="Todavía no lo sé">Todavía no lo sé</label>
+</div><p class="err">Elige una opción.</p></div>
+
+<div id="nbf-esqui">
+<div class="q"><span class="t"><span class="num">9</span>Nivel de esquí</span><div class="opts">
+<label class="opt"><input type="radio" name="nivel_esqui" value="Nunca he esquiado">Nunca he esquiado</label>
+<label class="opt"><input type="radio" name="nivel_esqui" value="Básico">Básico</label>
+<label class="opt"><input type="radio" name="nivel_esqui" value="Intermedio">Intermedio</label>
+<label class="opt"><input type="radio" name="nivel_esqui" value="Avanzado">Avanzado</label>
+</div></div>
+<div class="q"><span class="t"><span class="num">10</span>¿Te interesan las clases con monitor?<span class="help">Unos 10 € por persona y hora, en grupos de 8.</span></span><div class="inline">
+<label class="opt"><input type="radio" name="clases_monitor" value="Sí">Sí</label>
+<label class="opt"><input type="radio" name="clases_monitor" value="No">No</label>
+</div></div>
+<div class="q"><span class="t"><span class="num">11</span>Datos para el alquiler de material<span class="help">El alquiler de material de esquí de 3 días está incluido en el precio.</span></span><div class="row">
+<label>Altura (cm)<input name="altura_cm" type="number" inputmode="numeric" min="90" max="230"></label>
+<label>Peso (kg)<input name="peso_kg" type="number" inputmode="numeric" min="20" max="200"></label>
+<label>Número de pie<input name="numero_pie" type="number" inputmode="decimal" min="25" max="50" step="0.5"></label>
+</div></div>
+<div class="q"><span class="t"><span class="num">12</span>Extras opcionales</span><div class="opts">
+<label class="opt"><input type="checkbox" name="extra_casco" value="Sí">Casco — 15,90 €</label>
+<label class="opt"><input type="checkbox" name="extra_asistencia" value="Sí">Asistencia sanitaria en pistas — 9 €</label>
+</div></div>
+</div>
+
+<div class="q" id="nbf-alt"><label class="t" for="f-alt"><span class="num">13</span>Si no esquías, ¿te interesa alguna actividad alternativa?<span class="help">Raquetas de nieve, paseos, otras ideas…</span></label><input id="f-alt" name="actividad_alternativa" type="text"></div>
+</fieldset>
+
+<fieldset><legend>Viaje</legend>
+<div class="q" data-group="transporte"><span class="t"><span class="num">14</span>¿Cómo vas a llegar? <span class="req">*</span></span><div class="opts">
+<label class="opt"><input type="radio" name="transporte" value="Coche propio, con plazas libres" required>Coche propio, con plazas libres</label>
+<label class="opt"><input type="radio" name="transporte" value="Coche propio, sin plazas libres">Coche propio, sin plazas libres</label>
+<label class="opt"><input type="radio" name="transporte" value="Necesito plaza en coche compartido">Necesito plaza en coche compartido</label>
+</div><p class="err">Elige una opción.</p></div>
+<div class="q"><label class="t" for="f-ciudad"><span class="num">15</span>¿Desde qué ciudad sales?</label><input id="f-ciudad" name="ciudad_salida" type="text" autocomplete="address-level2"></div>
+</fieldset>
+
+<fieldset><legend>Salud y alimentación</legend>
+<div class="q"><label class="t" for="f-dieta"><span class="num">16</span>Alergias, intolerancias o dieta especial<span class="help">Vegetariana, vegana, sin gluten…</span></label><textarea id="f-dieta" name="alimentacion"></textarea></div>
+<div class="q"><label class="t" for="f-salud"><span class="num">17</span>¿Hay algo de tu salud que debamos saber para las actividades?</label><textarea id="f-salud" name="salud"></textarea></div>
+</fieldset>
+
+<fieldset><legend>Biodanza</legend>
+<div class="q"><span class="t"><span class="num">18</span>¿Has practicado Biodanza antes?</span><div class="inline">
+<label class="opt"><input type="radio" name="biodanza_antes" value="Sí">Sí</label>
+<label class="opt"><input type="radio" name="biodanza_antes" value="No">No</label>
+</div></div>
+</fieldset>
+
+<fieldset><legend>Condiciones</legend>
+<div class="box">Señal y cancelación: [CONDICIONES]</div>
+<div class="q" data-group="acepta_condiciones"><label class="opt"><input type="checkbox" name="acepta_condiciones" value="Sí" required><span><span class="num">19</span>He leído y acepto las condiciones de pago y cancelación <span class="req">*</span></span></label><p class="err">Debes aceptar las condiciones para inscribirte.</p></div>
+<div class="q" data-group="acepta_datos"><label class="opt"><input type="checkbox" name="acepta_datos" value="Sí" required><span><span class="num">20</span>Acepto el tratamiento de mis datos para la organización del viaje <span class="req">*</span></span></label><p class="err">Debes aceptar el tratamiento de datos.</p></div>
+<div class="q"><label class="t" for="f-com">Comentarios</label><textarea id="f-com" name="comentarios"></textarea></div>
+</fieldset>
+
+<input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button class="btn" type="submit">Enviar inscripción</button>
+<div class="msg" id="nbf-msg" role="status" aria-live="polite"></div>
+</form>
+</div></main>
+<script>
+var NB_ENDPOINT = ''; // URL de la aplicación web de Google Apps Script
+(function(){
+  var f=document.getElementById('nbf-form'), msg=document.getElementById('nbf-msg');
+  if(NB_ENDPOINT) document.getElementById('nbf-test').hidden=true;
+  var esqui=document.getElementById('nbf-esqui'), alt=document.getElementById('nbf-alt');
+  function toggle(){
+    var v=(f.querySelector('input[name=esquia]:checked')||{}).value;
+    esqui.hidden = v==='No';
+    alt.hidden = v==='Sí';
+  }
+  f.addEventListener('change',function(e){ if(e.target.name==='esquia') toggle();
+    var q=e.target.closest('.q'); if(q) q.classList.remove('invalid'); });
+  toggle();
+
+  function check(){
+    var first=null;
+    f.querySelectorAll('.q').forEach(function(q){
+      var req=q.querySelector('[required]'); if(!req) return;
+      var ok;
+      if(req.type==='radio') ok=!!q.querySelector('input:checked');
+      else if(req.type==='checkbox') ok=req.checked;
+      else ok=req.value.trim()!=='' && req.checkValidity();
+      q.classList.toggle('invalid',!ok);
+      if(!ok && !first) first=q;
+    });
+    if(first){ first.scrollIntoView({behavior:'smooth',block:'center'}); var i=first.querySelector('input,textarea'); if(i) i.focus({preventScroll:true}); }
+    return !first;
+  }
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); msg.className='msg'; msg.textContent='';
+    if(f.web.value) return;               // trampa anti-spam
+    if(!check()) return;
+    var data=new FormData(f); data.delete('web');
+    data.append('fecha_envio', new Date().toISOString());
+    if(!NB_ENDPOINT){
+      msg.className='msg ok';
+      msg.innerHTML='<strong>Modo prueba:</strong> el formulario está bien rellenado, pero todavía no se envía a ningún sitio.';
+      return;
+    }
+    var btn=f.querySelector('.btn'); btn.disabled=true; btn.textContent='Enviando…';
+    fetch(NB_ENDPOINT,{method:'POST',body:data,mode:'no-cors'})
+      .then(function(){ f.hidden=false; f.reset(); toggle();
+        msg.className='msg ok'; msg.innerHTML='<strong>¡Gracias!</strong> Hemos recibido tu inscripción. Sabela y Tano se pondrán en contacto contigo para confirmar la plaza y la señal.'; })
+      .catch(function(){ msg.className='msg ko'; msg.textContent='No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo, o contacta con Sabela y Tano.'; })
+      .finally(function(){ btn.disabled=false; btn.textContent='Enviar inscripción'; msg.scrollIntoView({behavior:'smooth',block:'center'}); });
+  });
+})();
+</script>
+<!-- FIN WORDPRESS -->
+</body></html>
