@@ -99,7 +99,7 @@ var NB_ENDPOINT = ''; // URL de la aplicación web de Google Apps Script (la mis
     data.append('fecha_envio', new Date().toISOString());
     if(!NB_ENDPOINT){ msg.className='msg ok'; msg.innerHTML='<strong>Modo prueba:</strong> el formulario está bien rellenado, pero todavía no se envía a ningún sitio.'; return; }
     var btn=f.querySelector('.btn'); btn.disabled=true; btn.textContent='Enviando…';
-    fetch(NB_ENDPOINT,{method:'POST',body:data,mode:'no-cors'})
+    fetch(NB_ENDPOINT,{method:'POST',body:new URLSearchParams(data),mode:'no-cors'})
       .then(function(){ f.reset(); toggle(); msg.className='msg ok'; msg.innerHTML=f.dataset.thanks; })
       .catch(function(){ msg.className='msg ko'; msg.textContent='No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo, o contacta con Sabela y Tano.'; })
       .finally(function(){ btn.disabled=false; btn.textContent=f.dataset.btn; msg.scrollIntoView({behavior:'smooth',block:'center'}); });
